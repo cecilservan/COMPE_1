@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TricycleGo - Online Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- MAIN PAGE -->
+<div id="homePage">
+
+    <header class="home-header">
+        <h1>🚖 TricycleGo</h1>
+        <p>Your Ride, Your Way!</p>
+    </header>
+
+    <main class="home-content">
+        <div class="main-logo">🚖</div>
+
+        <h2>Welcome to TricycleGo!</h2>
+
+        <p>
+            Your convenient online tricycle booking system.
+            Book your ride anytime, anywhere!
+        </p>
+
+        <div class="home-features">
+            <div>🚕 Easy Booking</div>
+            <div>🛡️ Safe and Convenient</div>
+            <div>💳 Flexible Payments</div>
+        </div>
+
+        <button class="primary-btn" onclick="showLogin()">
+            Get Started
+        </button>
+
+    </main>
+
+    <footer>
+        © 2026 TricycleGo | Your Ride, Your Way!
+    </footer>
+
+</div>
+
+
+<!-- AUTHENTICATION PAGE -->
+<div id="authPage" class="hidden">
+
+    <header class="auth-header">
+        <h1>🚖 TricycleGo</h1>
+        <p>Your Ride, Your Way!</p>
+    </header>
+
+    <!-- LOGIN FORM -->
+    <section id="loginPage" class="auth-box">
+
+        <h2>Welcome to TricycleGo</h2>
+        <p class="subtitle">Login to continue</p>
+
+        <form id="loginForm">
+
+            <label>Email Address</label>
+            <input
+                type="email"
+                id="loginEmail"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label>Password</label>
+
+            <div class="password-wrapper">
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="show-btn"
+                    onclick="togglePassword('loginPassword', this)">
+                    Show
+                </button>
+            </div>
+
+            <label>Account Type</label>
+            <select id="loginRole" required>
+                <option value="Passenger">Passenger</option>
+                <option value="Driver">Driver</option>
+            </select>
+
+            <button type="submit" class="primary-btn">
+                Login
+            </button>
+
+        </form>
+
+        <p id="loginMessage" class="message"></p>
+
+        <p class="switch-text">
+            Don't have an account?
+            <a href="#" onclick="showRegister()">Register here</a>
+        </p>
+
+    </section>
+
+
+    <!-- REGISTER FORM -->
+    <section id="registerPage" class="auth-box hidden">
+
+        <h2>Create Account</h2>
+        <p class="subtitle">Register to use TricycleGo</p>
+
+        <form id="registerForm">
+
+            <label>Full Name</label>
+            <input
+                type="text"
+                id="regName"
+                placeholder="Enter your full name"
+                required
+            >
+
+            <label>Email Address</label>
+            <input
+                type="email"
+                id="regEmail"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label>Phone Number</label>
+            <input
+                type="tel"
+                id="regPhone"
+                placeholder="09XXXXXXXXX"
+                pattern="09[0-9]{9}"
+                maxlength="11"
+                required
+            >
+
+            <label>Password</label>
+
+            <div class="password-wrapper">
+                <input
+                    type="password"
+                    id="regPassword"
+                    placeholder="Create a strong password"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="show-btn"
+                    onclick="togglePassword('regPassword', this)">
+                    Show
+                </button>
+            </div>
+
+            <div class="password-rules">
+                Password must contain:
+                <ul>
+                    <li>At least 8 characters</li>
+                    <li>One uppercase letter (A-Z)</li>
+                    <li>One lowercase letter (a-z)</li>
+                    <li>One number (0-9)</li>
+                    <li>One special character (!@#$%)</li>
+                </ul>
+            </div>
+
+            <label>Confirm Password</label>
+
+            <div class="password-wrapper">
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm your password"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="show-btn"
+                    onclick="togglePassword('confirmPassword', this)">
+                    Show
+                </button>
+            </div>
+
+            <label>Account Type</label>
+            <select id="regRole" required>
+                <option value="Passenger">Passenger</option>
+                <option value="Driver">Driver</option>
+            </select>
+
+            <button type="submit" class="primary-btn">
+                Register
+            </button>
+
+        </form>
+
+        <p id="registerMessage" class="message"></p>
+
+        <p class="switch-text">
+            Already have an account?
+            <a href="#" onclick="showLogin()">Login here</a>
+        </p>
+
+    </section>
+
+    <footer>
+        © 2026 TricycleGo | Your Ride, Your Way!
+    </footer>
+
+</div>
+
+
+<!-- USER DASHBOARD -->
+<div id="dashboardPage" class="hidden">
+
+    <header class="dashboard-header">
+        <h1>🚖 TricycleGo</h1>
+        <p>Your Ride, Your Way!</p>
+
+        <div class="user-info">
+            <span id="welcomeUser"></span>
+            <button class="logout-btn" onclick="logout()">
+                Logout
+            </button>
+        </div>
+    </header>
+
+
+    <!-- PASSENGER DASHBOARD -->
+    <main id="passengerDashboard" class="dashboard-content hidden">
+
+        <section class="content-card">
+            <h2>Book Your Ride</h2>
+            <p>Fill in the details below to book your tricycle.</p>
+
+            <form id="bookingForm">
+
+                <label>Full Name</label>
+                <input type="text" id="bookingName" required>
+
+                <label>Phone Number</label>
+                <input
+                    type="tel"
+                    id="bookingPhone"
+                    placeholder="09XXXXXXXXX"
+                    pattern="09[0-9]{9}"
+                    maxlength="11"
+                    required
+                >
+
+                <label>Pickup Location</label>
+                <input
+                    type="text"
+                    id="pickup"
+                    placeholder="Enter pickup location"
+                    required
+                >
+
+                <label>Destination</label>
+                <input
+                    type="text"
+                    id="destination"
+                    placeholder="Enter destination"
+                    required
+                >
+
+                <label>Booking Date</label>
+                <input type="date" id="bookingDate" required>
+
+                <label>Booking Time</label>
+                <input type="time" id="bookingTime" required>
+
+                <label>Number of Passengers</label>
+                <select id="passengers" required>
+                    <option value="1">1 Passenger</option>
+                    <option value="2">2 Passengers</option>
+                    <option value="3">3 Passengers</option>
+                    <option value="4">4 Passengers</option>
+                </select>
+
+                <label>Payment Method</label>
+                <select id="paymentMethod" required>
+                    <option value="">Select Payment Method</option>
+                    <option value="Cash">Cash</option>
+                    <option value="GCash">GCash</option>
+                    <option value="Maya">Maya</option>
+                </select>
+
+                <button type="submit" class="primary-btn">
+                    Book Now
+                </button>
+
+            </form>
+
+            <p id="bookingMessage" class="message"></p>
+        </section>
+
+
+        <section class="content-card">
+            <h2>My Booking History</h2>
+            <div id="bookingHistory">
+                <p>No bookings yet.</p>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- DRIVER DASHBOARD -->
+    <main id="driverDashboard" class="dashboard-content hidden">
+
+        <section class="content-card">
+            <h2>Driver Dashboard</h2>
+            <p>Manage passenger booking requests here.</p>
+
+            <div id="driverBookings">
+                <p>No booking requests yet.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 TricycleGo | Online Tricycle Booking System
+    </footer>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
